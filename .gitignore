@@ -1,0 +1,15 @@
+.gradle/
+build/
+.settings/
+.project
+.classpath
+
+bin
+generatedSource
+
+*.map
+
+.idea/
+*.iml
+*.DS_Store
+out
