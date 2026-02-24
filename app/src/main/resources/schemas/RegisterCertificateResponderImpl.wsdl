@@ -1,0 +1,21 @@
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://integration.web.intygstjanst.intyg.inera.se/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns4="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificate:3:rivtabp21" name="RegisterCertificateResponderImplService" targetNamespace="http://integration.web.intygstjanst.intyg.inera.se/">
+    <wsdl:import location="https://intygstjanst-devtest.ntjp.intyg.nordicmedtest.se/inera-certificate/register-certificate-se/v3.0?wsdl=RegisterCertificateResponderInterface.wsdl" namespace="urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificate:3:rivtabp21"> </wsdl:import>
+    <wsdl:binding name="RegisterCertificateResponderImplServiceSoapBinding" type="ns1:RegisterCertificateResponderInterface">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="RegisterCertificate">
+            <soap:operation soapAction="urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificateResponder:3:RegisterCertificate" style="document"/>
+            <wsdl:input name="RegisterCertificate">
+                <soap:header message="ns1:RegisterCertificate" part="LogicalAddress" use="literal"> </soap:header>
+                <soap:body parts="parameters" use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="RegisterCertificateResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="RegisterCertificateResponderImplService">
+        <wsdl:port binding="tns:RegisterCertificateResponderImplServiceSoapBinding" name="RegisterCertificateResponderImplPort">
+            <soap:address location="https://intygstjanst-devtest.ntjp.intyg.nordicmedtest.se/inera-certificate/register-certificate-se/v3.0"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

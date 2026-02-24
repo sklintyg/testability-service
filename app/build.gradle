@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.org.cyclonedx.bom)
     alias(libs.plugins.org.springframework.boot)
+    id "com.yupzip.wsdl2java" version "3.0.0" apply true
 }
 
 tasks.named('bootJar') {
@@ -25,6 +26,14 @@ dependencies {
     testImplementation 'org.mockito:mockito-junit-jupiter'
     testImplementation "org.springframework:spring-test"
 
+    wsdl2java platform("se.inera.intyg.bom:platform:${intygBomVersion}")
+    wsdl2java "com.sun.xml.bind:jaxb-impl"
+    wsdl2java "jakarta.xml.ws:jakarta.xml.ws-api"
+    wsdl2java "com.sun.xml.ws:rt"
+    wsdl2java "org.jvnet.jaxb2_commons:jaxb2-namespace-prefix"
+    wsdl2java "codes.rafael.jaxb2_commons:jaxb2-basics-runtime"
+    wsdl2java "codes.rafael.jaxb2_commons:jaxb2-basics"
+
 }
 
 bootRun {
@@ -46,4 +55,35 @@ tasks.register("appRunDebug") {
 tasks.register("appRun") {
     println("######## Running in normal mode ########")
     finalizedBy("bootRun")
+}
+
+wsdl2java {
+    wsdlDir = file("src/main/resources/schemas")
+    cxfVersion = project.getProperties().get("wsdlCxfVersion")
+    cxfPluginVersion = project.getProperties().get("wsdlCxfPluginVersion")
+
+    def personVersion5 = "5.0"
+
+    def commonOptions = [
+            "-p",
+            "urn:riv:itintegration:registry:1=se.riv.itintegration.registry.v1",
+    ]
+
+    def commonPersonOptions = commonOptions + [
+            "-p",
+            "urn:riv:strategicresourcemanagement:persons:person:5=se.riv.strategicresourcemanagement.persons.person.v5"
+    ]
+
+    wsdlsToGenerate = [
+            commonPersonOptions + [
+                    "-p",
+                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfileResponder:5=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofileresponder.v5",
+                    "-p",
+                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfileInitiator:5=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofileinitiator.v5",
+                    "-p",
+                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfile:5:rivtabp21=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofile.v5.rivtabp21",
+                    "-wsdlLocation",
+                    "classpath:interactions/GetPersonsForProfileInteraction/GetPersonsForProfileInteraction_5.0_RIVTABP21.wsdl",
+                    "$wsdlDir/person/$personVersion5/interactions/GetPersonsForProfileInteraction/GetPersonsForProfileInteraction_5.0_RIVTABP21.wsdl"]
+    ]
 }
