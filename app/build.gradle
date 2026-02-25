@@ -17,6 +17,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation "org.springframework.boot:spring-boot-starter-web"
 
+    implementation "org.apache.cxf:cxf-rt-frontend-jaxws"
+    implementation "org.apache.cxf:cxf-rt-transports-http"
+
     compileOnly "org.projectlombok:lombok"
 
     annotationProcessor "org.projectlombok:lombok"
@@ -58,32 +61,35 @@ tasks.register("appRun") {
 }
 
 wsdl2java {
-    wsdlDir = file("src/main/resources/schemas")
-    cxfVersion = project.getProperties().get("wsdlCxfVersion")
-    cxfPluginVersion = project.getProperties().get("wsdlCxfPluginVersion")
+    wsdlDir = file("$projectDir/src/main/resources/schemas")
 
-    def personVersion5 = "5.0"
+    cxfVersion = project.findProperty("wsdlCxfVersion")
+    cxfPluginVersion = project.findProperty("wsdlCxfPluginVersion")
 
-    def commonOptions = [
-            "-p",
-            "urn:riv:itintegration:registry:1=se.riv.itintegration.registry.v1",
-    ]
+    // 1) Interaction (rivtabp21) – wrapper för request/response
+    def nsInteraction = "urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificate:3:rivtabp21"
+    def pkgInteraction = "se.riv.clinicalprocess.healthcond.certificate.registercertificate.v3.rivtabp21"
 
-    def commonPersonOptions = commonOptions + [
-            "-p",
-            "urn:riv:strategicresourcemanagement:persons:person:5=se.riv.strategicresourcemanagement.persons.person.v5"
+    // 2) Payload (Responder) – request/response payload
+    def nsPayload = "urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificateResponder:3"
+    def pkgPayload = "se.riv.clinicalprocess.healthcond.certificate.registercertificateresponder.v3"
+
+    // 3) Registry – LogicalAddress (header)
+    def nsRegistry = "urn:riv:itintegration:registry:1"
+    def pkgRegistry = "se.riv.itintegration.registry.v1"
+
+    def implWsdl = file("$wsdlDir/RegisterCertificateResponderImpl.wsdl")
+    def wsdlLocationImpl = "classpath:wsdl/RegisterCertificateResponderImpl.wsdl"
+
+    def argsForImplementation = [
+            "-p", "${nsInteraction}=${pkgInteraction}",
+            "-p", "${nsPayload}=${pkgPayload}",
+            "-p", "${nsRegistry}=${pkgRegistry}",
+            "-wsdlLocation", wsdlLocationImpl,
+            implWsdl.absolutePath
     ]
 
     wsdlsToGenerate = [
-            commonPersonOptions + [
-                    "-p",
-                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfileResponder:5=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofileresponder.v5",
-                    "-p",
-                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfileInitiator:5=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofileinitiator.v5",
-                    "-p",
-                    "urn:riv:strategicresourcemanagement:persons:person:GetPersonsForProfile:5:rivtabp21=se.riv.strategicresourcemanagement.persons.person.getpersonsforprofile.v5.rivtabp21",
-                    "-wsdlLocation",
-                    "classpath:interactions/GetPersonsForProfileInteraction/GetPersonsForProfileInteraction_5.0_RIVTABP21.wsdl",
-                    "$wsdlDir/person/$personVersion5/interactions/GetPersonsForProfileInteraction/GetPersonsForProfileInteraction_5.0_RIVTABP21.wsdl"]
+            argsForImplementation
     ]
 }
