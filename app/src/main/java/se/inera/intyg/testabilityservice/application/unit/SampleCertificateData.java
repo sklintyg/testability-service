@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-public class SampleData {
+public class SampleCertificateData {
     // Dictionary mapping HSA-id -> list of certificates for that unit.
     private static final Map<String, List<CertificateDto>> CERTIFICATES_BY_UNIT = Map.of(
             "TSTNMT2321000156-ALMC", List.of(
@@ -26,7 +26,25 @@ public class SampleData {
             ),
             "TSTNMT2321000156-ALIM", List.of(
                     new CertificateDto("9", "Knatte Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
-                    new CertificateDto("10", "Fnatte Anka", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27))
+                    new CertificateDto("10", "Fnatte Anka", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("11", "Kajsa Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("12", "Besil Basil", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("13", "Mikael Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("14", "Rosa Anka", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("15", "Viktor Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("16", "Beata Berg", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("17", "Ludvig Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("18", "Britta Backe", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("19", "Roberta Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("20", "Berit Blomberg", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("21", "Randolph Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("22", "Barbro Bengtsson", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("23", "Sören Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("24", "Berta Blomqvist", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("25", "Sture Anka", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("26", "Betty Bä", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27)),
+                    new CertificateDto("27", "Tjögo Tjugo", "199701242381", "Alfa Infektionsmottagningen", "Infektionsintyg", "1.0", "Dr. House", LocalDate.of(2025, 8, 11)),
+                    new CertificateDto("28", "Birgitta Berg", "198811162380", "Alfa Infektionsmottagningen", "Sjukintyg", "1.0", "Dr. Doolittle", LocalDate.of(2025, 10, 27))
             )
     );
 

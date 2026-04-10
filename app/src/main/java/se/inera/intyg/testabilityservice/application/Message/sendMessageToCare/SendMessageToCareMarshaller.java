@@ -1,7 +1,7 @@
-package se.inera.intyg.testabilityservice.application.certificate.soap;
+package se.inera.intyg.testabilityservice.application.Message.sendMessageToCare;
 
-import se.inera.intyg.testabilityservice.application.certificate.soap.Dto.KompletteringDto;
-import se.inera.intyg.testabilityservice.application.certificate.soap.Dto.SendMessageToCareDto;
+import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto.KompletteringDto;
+import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto.SendMessageToCareDto;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;

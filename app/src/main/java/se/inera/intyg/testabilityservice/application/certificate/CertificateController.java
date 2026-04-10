@@ -1,7 +1,10 @@
 package se.inera.intyg.testabilityservice.application.certificate;
 
-import org.springframework.web.bind.annotation.*;
-import java.time.LocalDate;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 
 //Returnerar alla intyg utifrån en specificerad enhet
@@ -11,26 +14,14 @@ public class CertificateController {
 
     @GetMapping("/{id}/messages")
     public List<CertificateMessageDto> getCertificateMessages(@PathVariable String id) {
-        return List.of(
-                    new CertificateMessageDto(
-                        "1",
-                        "Gata23g3a",
-                        "None",
-                        "Komplettering",
-                        "Själva kompletteringsmeddelandet",
-                        "FK",
-                        LocalDate.now(),
-                        LocalDate.now(),
-                        LocalDate.now(),
-                        LocalDate.now(),
-                        "1",
-                        "2",
-                        LocalDate.now(),
-                        "None",
-                        "2"
-                    )
-        );
+        return SampleMessageData.getMessagesByCertificateId(id);
     }
+
+    @GetMapping("/{certificateType}/v{certificateVersion}/fields")
+    public List<Integer> getDataFields(@PathVariable String certificateType, @PathVariable String certificateVersion) {
+        return CertificateDataFields.getDataFields(certificateType, certificateVersion);
+    }
+
 
     @GetMapping("/{id}/config")
     public List<CertificateConfig> getCertificateConfig(@PathVariable String id) {

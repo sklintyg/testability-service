@@ -1,4 +1,4 @@
-package se.inera.intyg.testabilityservice.application.certificate.soap.Dto;
+package se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

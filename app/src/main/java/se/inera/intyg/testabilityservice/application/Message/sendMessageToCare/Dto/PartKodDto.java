@@ -1,4 +1,4 @@
-package se.inera.intyg.testabilityservice.application.certificate.soap.Dto;
+package se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto;
 
 /**
  * Party/Organization code for sender classification.

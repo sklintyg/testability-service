@@ -2,7 +2,7 @@
 ======================
 
 Generated Date: 2026-02-04
-Package: se.inera.intyg.testabilityservice.application.certificate.soap
+Package: se.inera.intyg.testabilityservice.application.Message.sendMessageToCare
 Location: app/src/main/java/se/inera/intyg/testabilityservice/application/certificate/soap/
 
 ---

@@ -1,4 +1,4 @@
-package se.inera.intyg.testabilityservice.application.certificate.soap.Dto;
+package se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto;
 
 /**
  * Reference to a previous message (used in replies and reminders).

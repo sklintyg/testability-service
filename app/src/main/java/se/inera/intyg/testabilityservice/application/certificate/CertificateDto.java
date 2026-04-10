@@ -8,7 +8,8 @@ public record CertificateDto(
         String personNumber,
         String unitName,
         String certificateType,
-        String CertificateTypeVersion,
+        String certificateTypeVersion,
         String createdBy,
         LocalDate dateSigned
-) { }
+) {
+}

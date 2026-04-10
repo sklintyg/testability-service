@@ -3,6 +3,17 @@ plugins {
     alias(libs.plugins.org.springframework.boot)
 }
 
+// Add JAXB/xjc configuration
+configurations {
+    jaxb
+}
+
+dependencies {
+    jaxb 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.0'
+    jaxb 'org.glassfish.jaxb:jaxb-xjc:4.0.0'
+    jaxb 'org.glassfish.jaxb:jaxb-runtime:4.0.0'
+}
+
 tasks.named('bootJar') {
     archiveFileName.set('app.jar')
 }
@@ -13,6 +24,10 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-actuator"
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-aop"
+    
+    // Jakarta XML Binding (JAXB) for SOAP marshalling
+    implementation "jakarta.xml.bind:jakarta.xml.bind-api:4.0.0"
+    implementation "org.glassfish.jaxb:jaxb-runtime:4.0.0"
 
     compileOnly "org.projectlombok:lombok"
 
@@ -22,8 +37,6 @@ dependencies {
     testImplementation "org.mockito:mockito-core"
     testImplementation 'org.mockito:mockito-junit-jupiter'
     testImplementation "org.springframework:spring-test"
-
-    developmentOnly("org.springframework.boot:spring-boot-devtools:4.0.3")
 
 }
 
@@ -47,3 +60,26 @@ tasks.register("appRun") {
     println("######## Running in normal mode ########")
     finalizedBy("bootRun")
 }
+
+// XJC Task to generate JAXB classes from XSD
+tasks.register('generateJaxbClasses', JavaExec) {
+    group = 'Generate'
+    description = 'Generate JAXB classes from XSD'
+    
+    def xsdDir = file('src/main/java/se/inera/intyg/testabilityservice/application/soupWebServer/ServiceContracts_clinicalprocess_healthcond_certificate_4.0.5/schemas')
+    def outputDir = file('src/main/java/se/inera/intyg/testabilityservice/application/Message/sendMessageToCare/generated')
+    
+    classpath = configurations.jaxb
+    mainClass = 'com.sun.tools.xjc.XJCFacade'
+    
+    args = [
+        '-p', 'se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.generated',
+        '-d', outputDir.absolutePath,
+        xsdDir.absolutePath + '/interactions/SendMessageToCareInteraction/SendMessageToCareResponder_2.0.xsd'
+    ]
+    
+    doFirst {
+        outputDir.mkdirs()
+    }
+}
+

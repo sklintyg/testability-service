@@ -13,3 +13,5 @@ generatedSource
 *.iml
 *.DS_Store
 out
+
+*soupWebServer
