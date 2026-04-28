@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.Dto.SendMessageToCareDto;
-import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.SendMessageToCareEnricher;
 import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.JaxbSoapMarshaller;
+import se.inera.intyg.testabilityservice.application.Message.sendMessageToCare.SendMessageToCareEnricher;
 
 import java.util.Map;
 
@@ -37,7 +37,7 @@ public class MessageController {
 
         // Marshal to SOAP/XML using JAXB (replaces manual string building)
         final String soapXml = JaxbSoapMarshaller.toSoapXml(enrichedPayload, enrichedPayload.logiskAdressMottagare());
-        
+
         System.out.println("Received message payload for meddelandeId: " + enrichedPayload.meddelandeId());
         System.out.println(soapXml);
 
@@ -45,5 +45,17 @@ public class MessageController {
                 "messageId", enrichedPayload.meddelandeId(),
                 "soapXml", soapXml
         ));
+    }
+
+    @PostMapping("/xml")
+    public ResponseEntity<String> sendMessageToCare(@RequestBody SendMessageToCareDto payload) {
+
+        SendMessageToCareDto enrichedPayload = SendMessageToCareEnricher.enrich(payload);
+
+        final String soapXml = JaxbSoapMarshaller.toSoapXml(enrichedPayload, enrichedPayload.logiskAdressMottagare());
+
+        System.out.println("Received message payload for meddelandeId: " + payload.meddelandeId());
+
+        return ResponseEntity.ok(soapXml);
     }
 }
